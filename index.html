@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For My Forever ❤️</title>
+    <style>
+        :root {
+            --primary-pink: #ff4d6d;
+            --soft-pink: #fff0f3;
+            --text-dark: #590d22;
+        }
+
+        body, html {
+            height: 100%; margin: 0; font-family: 'Georgia', serif;
+            overflow-x: hidden; background-color: var(--soft-pink);
+            color: var(--text-dark); scroll-behavior: smooth;
+        }
+
+        /* Password Overlay */
+        .overlay-center {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            display: flex; justify-content: center; align-items: center;
+            z-index: 1000; background: var(--soft-pink);
+        }
+
+        .card {
+            background: white; padding: 40px; border-radius: 30px;
+            box-shadow: 0 15px 40px rgba(255, 77, 109, 0.2);
+            text-align: center; width: 85%; max-width: 400px;
+        }
+
+        /* Section 2: Loving Paragraph */
+        #msgSection {
+            height: 100vh; display: flex; flex-direction: column;
+            justify-content: center; align-items: center; text-align: center;
+            padding: 20px;
+        }
+
+        .loving-para {
+            font-size: 1.2rem; line-height: 1.8; max-width: 600px;
+            background: white; padding: 30px; border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(255, 77, 109, 0.1);
+        }
+
+        /* Section 3: Memory Pop-ups */
+        #memorySection {
+            min-height: 100vh; padding: 50px 0;
+            display: flex; flex-wrap: wrap; justify-content: center; gap: 20px;
+        }
+
+        .memory-box {
+            width: 250px; height: 350px; object-fit: contain;
+            border: 8px solid white; border-radius: 10px;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+        }
+
+        /* Section 4: Envelope Animation */
+        #envelopeSection {
+            min-height: 100vh; padding: 50px 20px; text-align: center;
+        }
+
+        .envelope-wrapper {
+            position: relative; width: 200px; height: 150px;
+            background-color: var(--primary-pink);
+            margin: 50px auto; cursor: pointer;
+            border-bottom-left-radius: 10px; border-bottom-right-radius: 10px;
+        }
+
+        .envelope-wrapper::before {
+            content: ""; position: absolute; top: 0; left: 0;
+            border-left: 100px solid transparent; border-right: 100px solid transparent;
+            border-top: 100px solid #ff758f; transform-origin: top;
+            transition: transform 0.5s; z-index: 3;
+        }
+
+        .envelope-wrapper.open::before { transform: rotateX(180deg); }
+
+        .letter {
+            position: absolute; bottom: 0; left: 10px;
+            width: 180px; height: 130px; background: white;
+            transition: transform 0.5s; z-index: 2; padding: 10px;
+            box-sizing: border-box; font-size: 0.6rem; overflow: hidden;
+        }
+
+        .envelope-wrapper.open .letter { transform: translateY(-100px); height: auto; min-height: 200px; width: 250px; left: -25px; z-index: 5; font-size: 1rem; }
+
+        /* End Section */
+        #finalSection {
+            height: 100vh; display: flex; flex-direction: column;
+            justify-content: center; align-items: center; background: white;
+        }
+
+        .btn-main {
+            background: var(--primary-pink); color: white; padding: 15px 35px;
+            border-radius: 50px; border: none; font-weight: bold; cursor: pointer; margin-top: 20px;
+        }
+
+        input {
+            padding: 12px; border: 2px solid var(--primary-pink);
+            border-radius: 50px; width: 200px; text-align: center;
+            margin-bottom: 20px; outline: none; letter-spacing: 5px;
+        }
+
+        .hidden { display: none !important; }
+        #noBtn { position: absolute; }
+    </style>
+</head>
+<body>
+
+    <audio id="bgMusic" loop>
+        <source src="https://www.dropbox.com/scl/fi/bsezn4mbp2dud5d7fx5zn/Tum-Se-Hi-LOFI-Jab-We-Met-Kareena-Kapoor-Shahid-Kapoor-Mohit-Chauhan-Pritam-Viral-Lofi.mp3?rlkey=d2blsvulbmu2pi8ofrfcpdmv3&st=t4b1qjrq&dl=1" type="audio/mpeg">
+    </audio>
+
+    <div id="passwordOverlay" class="overlay-center">
+        <div class="card">
+            <h1>🔐</h1>
+            <p>Enter our secret code:</p>
+            <input type="password" id="passInput" placeholder="•••••••">
+            <br>
+            <button class="btn-main" onclick="verifyPassword()">Unlock ❤️</button>
+        </div>
+    </div>
+
+    <div id="proposalSection" class="overlay-center hidden">
+        <div class="card">
+            <h1>💝</h1>
+            <h2>Will you be my Valentine?</h2>
+            <div style="height: 100px; position: relative; margin-top: 20px;">
+                <button class="btn-main" onclick="showMsgSection()">YES!</button>
+                <button id="noBtn" onmouseover="moveButton()" class="btn-main" style="background:#8e9aaf;">No</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="msgSection" class="hidden">
+        <div class="loving-para">
+            <h2>The Best Decision Ever... ❤️</h2>
+            <p>Saying yes to me is the best decision you've ever taken in your life. You've made my heart complete, and I promise to cherish every single moment we spend together. You are my today and all of my tomorrows.</p>
+            <button class="btn-main" onclick="showMemories()">See Our Journey ❤️</button>
+        </div>
+    </div>
+
+    <div id="memorySection" class="hidden">
+        <img src="https://i.postimg.cc/9wVZfkkW/Snapchat-629552047.jpg" class="memory-box">
+        <img src="https://i.postimg.cc/8JLLNGtB/IMG-20250329-WA0008.jpg" class="memory-box">
+        <img src="https://i.postimg.cc/Q9cchD0b/IMG-20250329-WA0013.jpg" class="memory-box">
+        
+        <video class="memory-box" autoplay loop muted playsinline>
+            <source src="https://www.dropbox.com/scl/fi/0uipmpwhrzvgk23tudyf4/VID-20250621-WA0014.mp4?rlkey=tavph6rnju139rd15qez12381&st=n6pmkf1e&dl=1" type="video/mp4">
+        </video>
+
+        <img src="https://i.postimg.cc/2bnnrY2T/IMG-20250621-WA0007.jpg" class="memory-box">
+        <img src="https://i.postimg.cc/xJLLnQt3/IMG-20250520-WA0001.jpg" class="memory-box">
+        <img src="https://i.postimg.cc/WF00TVXX/IMG-20250712-WA0013.jpg" class="memory-box">
+
+        <video class="memory-box" autoplay loop muted playsinline>
+            <source src="https://www.dropbox.com/scl/fi/4fa5gg4a7obvd4klx7s3d/VID-20250830-WA0053.mp4?rlkey=po4u9go04kyfpfx5uoofrvp73&st=jrl1gvgw&dl=1" type="video/mp4">
+        </video>
+
+        <img src="https://i.postimg.cc/0M77Pvc3/IMG-20250802-WA0017.jpg" class="memory-box">
+        <img src="https://i.postimg.cc/DJ11nhxV/IMG-20250826-WA0048.jpg" class="memory-box">
+        <img src="https://i.postimg.cc/9wVZfknn/IMG-20250905-WA0071.jpg" class="memory-box">
+
+        <video class="memory-box" autoplay loop muted playsinline>
+            <source src="https://www.dropbox.com/scl/fi/rn6kbi7jakl0f193xhexs/VID-20260101-WA0016.mp4?rlkey=c4m4xcgbnmijyzdze9f9e04bh&st=bctk9whc&dl=1" type="video/mp4">
+        </video>
+
+        <img src="https://i.postimg.cc/kR9K5HHq/IMG-20251024-WA0046.jpg" class="memory-box">
+        <img src="https://i.postimg.cc/K3FBYWWS/IMG-20251123-WA0009.jpg" class="memory-box">
+        <img src="https://i.postimg.cc/N2Ym0nz3/IMG-20251227-WA0005.jpg" class="memory-box">
+
+        <video class="memory-box" autoplay loop muted playsinline>
+            <source src="https://www.dropbox.com/scl/fi/u6fu6y9p1788jho16tiow/VID-20251217-WA0002.mp4?rlkey=3pmg6i8tdj7sy22lzh8hihsbh&st=wwvsttv5&dl=1" type="video/mp4">
+        </video>
+
+        <button class="btn-main" style="width: 100%;" onclick="showEnvelopes()">Read My Letters 💌</button>
+    </div>
+
+    <div id="envelopeSection" class="hidden">
+        <h2>Click to open your letters...</h2>
+        
+        <div class="envelope-wrapper" onclick="this.classList.toggle('open')">
+            <div class="letter">Your smile literally makes my day. It is the most beautiful thing I have ever seen.</div>
+        </div>
+
+        <div class="envelope-wrapper" onclick="this.classList.toggle('open')">
+            <div class="letter">Your eyes are so pretty, I could get lost in them forever and never want to be found.</div>
+        </div>
+
+        <div class="envelope-wrapper" onclick="this.classList.toggle('open')">
+            <div class="letter">Every moment with you feels like a beautiful dream that I never want to wake up from.</div>
+        </div>
+
+        <button class="btn-main" onclick="showFinal()">Forever? ❤️</button>
+    </div>
+
+    <div id="finalSection" class="hidden">
+        <h1 style="color: var(--primary-pink); font-size: 3rem;">Forever & Always</h1>
+        <p>I love you more than everything else. Happy Valentine's Day!</p>
+        <p style="font-size: 3rem;">💍❤️✨</p>
+    </div>
+
+    <script>
+        function verifyPassword() {
+            if (document.getElementById("passInput").value === "2032025") {
+                document.getElementById("passwordOverlay").classList.add("hidden");
+                document.getElementById("proposalSection").classList.remove("hidden");
+            } else { alert("Incorrect password! ❤️"); }
+        }
+
+        function moveButton() {
+            const btn = document.getElementById('noBtn');
+            btn.style.left = Math.random() * (window.innerWidth - 100) + 'px';
+            btn.style.top = Math.random() * (window.innerHeight - 100) + 'px';
+        }
+
+        function showMsgSection() {
+            const music = document.getElementById('bgMusic');
+            music.play();
+            document.getElementById('proposalSection').classList.add('hidden');
+            document.getElementById('msgSection').classList.remove('hidden');
+        }
+
+        function showMemories() {
+            document.getElementById('msgSection').classList.add('hidden');
+            document.getElementById('memorySection').classList.remove('hidden');
+        }
+
+        function showEnvelopes() {
+            document.getElementById('memorySection').classList.add('hidden');
+            document.getElementById('envelopeSection').classList.remove('hidden');
+        }
+
+        function showFinal() {
+            document.getElementById('envelopeSection').classList.add('hidden');
+            document.getElementById('finalSection').classList.remove('hidden');
+        }
+    </script>
+</body>
+</html>
